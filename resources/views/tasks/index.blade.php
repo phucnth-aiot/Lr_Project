@@ -10,7 +10,7 @@
 <div class="card shadow-sm">
     <form action="{{ route('tasks.index') }}" method="GET" class="filter-bar d-flex align-items-center gap-2 p-3">
         <input type="text" name="search" class="form-control" placeholder="🔍 Tìm kiếm task..." value="{{ request('search') }}">
-
+        <a href="{{ route('posts.index') }}" method="GET" class="btn btn-sm btn-info text-white">bài viết</a>
         <select name="status" class="form-select">
             <option value="">-- Lọc theo trạng thái --</option>
             <option value="0" {{ request('status') == '0' ? 'selected' : '' }}>Chưa làm</option>

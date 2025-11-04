@@ -45,4 +45,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    // Helpers nhanh để phân quyền
+    public function isAdmin(): bool
+    {
+        return (int)($this->role->role_name ?? 0) === 1;
+    }
+    public function isManager(): bool
+    {
+        return (int)($this->role->role_name ?? 0) === 2;
+    }
+    public function isUser(): bool
+    {
+        return (int)($this->role->role_name ?? 0) === 3;
+    }
 }

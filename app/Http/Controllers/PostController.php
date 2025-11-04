@@ -14,9 +14,10 @@ class PostController extends Controller
      */
     public function index()
     {
-        $post = post::all();
+        $posts = post::all();
 
-        return PostResource::collection($post);
+        // return PostResource::collection($post);
+        return view('posts.index', compact('posts'));
     }
 
     /**
